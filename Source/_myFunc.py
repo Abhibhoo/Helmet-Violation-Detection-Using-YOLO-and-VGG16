@@ -67,7 +67,12 @@ def get_client_info(lp_info, file_path):
         return None, None
 
 def delete_files(path):
-    [os.remove(os.path.join(path, tep_tin)) for tep_tin in os.listdir(path)]
+    if not os.path.exists(path):
+        return
+    for tep_tin in os.listdir(path):
+        file_path = os.path.join(path, tep_tin)
+        if os.path.isfile(file_path):
+            os.remove(file_path)
 
 def create_folder(path):
     os.makedirs(path)
