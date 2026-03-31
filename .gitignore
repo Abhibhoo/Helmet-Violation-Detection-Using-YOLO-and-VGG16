@@ -1,0 +1,22 @@
+# Runtime image output directories
+img/
+image_cropped/
+runs/
+
+# Model weights (large binary files; download separately)
+models/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Sensitive config (copy from .example)
+Source/roboflow_config.json

@@ -4,17 +4,22 @@ import os
 import shutil
 import glob
 import _myFunc
+import config
 from PIL import Image
 
-def image_detect(model, image, folder_result, screen_threshold = 0.2, index_img = 0):
-    img = image.copy()
-    results = model.predict(image, save=True, imgsz=640, conf=0.7, device = "CPU") #Detect motobike
+def image_detect(model, image, moto_dir=None, thresh_result_dir=None, screen_threshold=0.2, index_img=0):
+    if moto_dir is None:
+        moto_dir = config.MOTO_DIR
+    if thresh_result_dir is None:
+        thresh_result_dir = config.THRESH_RESULT_DIR
 
-    parent_dir = r"runs/detect"
+    img = image.copy()
+    results = model.predict(image, save=True, imgsz=640, conf=0.7, device="CPU") #Detect motobike
+
+    parent_dir = "runs/detect"
     latest_image_path = _myFunc.get_latest_image_path(parent_dir)
     latest_img = cv2.imread(latest_image_path)
     img_width, img_height, _ = latest_img.shape
-    # screen_threshold_x = int(img_width * screen_threshold)
     screen_threshold_y = int(img_height * screen_threshold)
     cv2.line(latest_img, (0, screen_threshold_y), (img_width*2, screen_threshold_y), (0, 255, 0), 2) #Draw threshold line
 
@@ -26,12 +31,12 @@ def image_detect(model, image, folder_result, screen_threshold = 0.2, index_img 
                 center_x = (x_min + x_max) // 2
                 center_y = (y_min + y_max) // 2
                 cv2.circle(latest_img, (center_x, center_y), 5, (0, 255, 0), -1)
-                motobike_path = fr'D:\AI-project\Helmet-Violation\img\Moto\{folder_result}\image{index_img}_motobike{idx}.jpg'
+                motobike_path = os.path.join(moto_dir, f"image{index_img}_motobike{idx}.jpg")
                 if center_y >= screen_threshold_y:
                     cropped_image = image[y_min:y_max, x_min:x_max]
                     cv2.imwrite(motobike_path, cropped_image)
 
-        cv2.imwrite(fr'D:\AI-project\Helmet-Violation\img\Thresh_result\{folder_result}\image{index_img}.jpg', latest_img) #Save threshold with center point
+        cv2.imwrite(os.path.join(thresh_result_dir, f"image{index_img}.jpg"), latest_img) #Save threshold with center point
         return img
     else:
         return []

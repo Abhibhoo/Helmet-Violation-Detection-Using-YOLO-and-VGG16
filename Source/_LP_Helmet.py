@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import math
 import torch
 import keras
+import config
 
 #================================================================================
 char_width = 35
@@ -166,7 +167,7 @@ def image_detect(model, path):
         return np.array([]), np.array([]), np.array([]), np.array([])
     else:
         original_file = os.path.basename(path).split('/')[-1]
-        results.save(fr"D:\AI-project\Helmet-Violation\img\LP\{original_file}")
+        results.save(os.path.join(config.LP_DIR, original_file))
     # Show the results
         im = cv2.imread(path)
         # print(results)
